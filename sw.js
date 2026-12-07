@@ -1,5 +1,5 @@
 /* 离线缓存（仅在 http/https 下生效）。接口请求（外部域名）一律不缓存。version.json 不进缓存。 */
-var CACHE = "sx-otome-v3";
+var CACHE = "sx-otome-v4";
 var CORE = ["./", "index.html", "styles.css", "manifest.webmanifest", "privacy.html",
   "js/story.js", "js/endless.js", "js/emotion.js", "js/lines.js", "js/dialogues.js", "js/chat.js", "js/llm.js",
   "js/bgm.js", "js/expressions.js", "js/update.js", "js/main.js",

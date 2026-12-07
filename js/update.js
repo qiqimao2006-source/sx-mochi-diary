@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var WEB_VERSION = "1.1.1";
+  var WEB_VERSION = "1.1.2";
   var VERSION_URL_ABS = "https://qiqimao2006-source.github.io/sx-mochi-diary/version.json";
   var CHECK_KEY = "sx_update_last_check_v1";
   var STYLE_ID = "sx-update-style";
