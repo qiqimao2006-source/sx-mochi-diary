@@ -6,41 +6,122 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="他是孙翔" />
+  <meta name="apple-mobile-web-app-title" content="秋叶之外" />
   <meta name="theme-color" content="#0b0a0d" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="description" content="非官方同人，仅供个人娱乐，与原作无关" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="icon" href="assets/icon-192.png" />
-  <title>他是孙翔</title>
+  <title>秋叶之外</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="assets/chars/sx-default.jpg" />
+  <link rel="preload" as="image" href="assets/bg/bg-night.jpg" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("sx_otome_save_v1") || "{}");
+        if (s.splash === "off") document.documentElement.classList.add("skip-splash");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="app">
 
-    <!-- 标题 -->
-    <section id="screen-title" class="screen active">
-      <div class="title-bg"></div>
-      <div class="title-veil"></div>
-      <div class="title-card">
-        <p class="eyebrow">非官方同人 · 个人娱乐</p>
-        <h1 class="game-title">他是孙翔</h1>
-        <p class="game-sub">一叶之秋 · 私下</p>
-        <div class="title-actions">
-          <button type="button" class="btn primary" id="btn-start">开始</button>
-          <button type="button" class="btn ghost" id="btn-continue" hidden>继续上次</button>
-          <button type="button" class="btn gold" id="btn-endless" disabled>无尽模式<span class="lock" id="endless-lock">　通关任一结局后解锁</span></button>
-          <div class="row2">
-            <button type="button" class="btn ghost small" id="btn-gallery">回忆</button>
-            <button type="button" class="btn ghost small" data-open-settings>设置</button>
+    <!-- 开屏：片头（制作署名）→ 游戏开场，按顺序播放 -->
+    <section id="screen-splash" class="screen active" aria-hidden="true">
+      <div id="splash-1" class="splash splash-studio">
+        <div class="sp1-vignette"></div>
+        <div class="sp1-lockup">
+          <div class="sp1-crest" aria-hidden="true">
+            <svg class="sp1-emblem" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+              <path class="sp1-frame" pathLength="100" stroke="#E7E4DD" stroke-width="1.68" stroke-linejoin="round"
+                d="M100 35.6H140.6A23.8 23.8 0 0 1 164.4 59.4V140.6A23.8 23.8 0 0 1 140.6 164.4H59.4A23.8 23.8 0 0 1 35.6 140.6V59.4A23.8 23.8 0 0 1 59.4 35.6H100Z"/>
+              <path class="sp1-mono" pathLength="100" stroke="#E7E4DD" stroke-width="3.08" stroke-linecap="round" stroke-linejoin="round"
+                d="M97.2 139.2H69.2V60.8V97.2H130.8V60.8V139.2"/>
+            </svg>
+            <b class="sp1-glint"></b>
           </div>
+          <svg class="sp1-word" viewBox="314 584 376 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Liuhaoyu">
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M314.320 586.000h4.000v42.000h-4.000z M314.320 624.000h26.040v4.000h-26.040z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M362.360 586.000h4.000v42.000h-4.000z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M388.360 586.000h4.000v27.804h-4.000z M413.760 586.000h4.000v27.804h-4.000z M388.234 613.804A14.826 14.826 0 0 0 417.886 613.804L413.886 613.804A10.826 10.826 0 0 1 392.234 613.804z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M439.760 586.000h4.000v42.000h-4.000z M466.000 586.000h4.000v42.000h-4.000z M441.760 605.000h26.240v4.000h-26.240z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M510.480 585.496L492.000 628.000L528.960 628.000Z M510.480 595.528L503.666 611.200L517.294 611.200Z M501.927 615.200L498.101 624.000L522.859 624.000L519.033 615.200Z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M550.708 607.000a15.792 21.630 0 1 0 31.584 0a15.792 21.630 0 1 0 -31.584 0z M554.708 607.000a11.792 17.630 0 1 0 23.584 0a11.792 17.630 0 1 0 -23.584 0z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M602.632 587.190 L617.160 606.820 L617.160 628.000 L621.160 628.000 L621.160 606.820 L635.688 587.190 L632.472 584.810 L619.160 602.798 L605.848 584.810Z"/></g>
+            <g class="sp1-ch"><path fill="#E7E4DD" fill-rule="evenodd" d="M656.280 586.000h4.000v27.804h-4.000z M681.680 586.000h4.000v27.804h-4.000z M656.154 613.804A14.826 14.826 0 0 0 685.806 613.804L681.806 613.804A10.826 10.826 0 0 1 660.154 613.804z"/></g>
+          </svg>
+          <svg class="sp1-zh" viewBox="471 660 58 18.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="制作">
+            <path fill="#8B8882" d="M483.168 662.536V672.508H484.446V662.536ZM486.372 661.06V675.586C486.372 675.874 486.282 675.964 486.012 675.964C485.67 675.982 484.662 675.982 483.6 675.946C483.78 676.36 483.978 676.99 484.05 677.368C485.4 677.368 486.39 677.332 486.93 677.116C487.488 676.864 487.704 676.468 487.704 675.568V661.06ZM473.556 661.312C473.178 663.058 472.566 664.858 471.738 666.064C472.08 666.19 472.674 666.424 472.944 666.568C473.25 666.046 473.556 665.416 473.844 664.714H476.202V666.604H471.81V667.846H476.202V669.682H472.638V675.964H473.862V670.906H476.202V677.422H477.498V670.906H480.0V674.596C480.0 674.794 479.946 674.848 479.748 674.848C479.55 674.866 478.956 674.866 478.2 674.83C478.362 675.172 478.524 675.658 478.578 676.018C479.568 676.018 480.27 676.0 480.684 675.802C481.134 675.586 481.242 675.244 481.242 674.632V669.682H477.498V667.846H481.872V666.604H477.498V664.714H481.17V663.472H477.498V660.952H476.202V663.472H474.294C474.492 662.86 474.672 662.212 474.816 661.564Z"/>
+            <path fill="#8B8882" d="M520.468 661.096C519.568 663.742 518.11 666.352 516.49 668.044C516.796 668.26 517.318 668.728 517.534 668.962C518.452 667.954 519.334 666.64 520.108 665.182H521.35V677.422H522.718V673.048H528.136V671.77H522.718V669.034H527.902V667.792H522.718V665.182H528.316V663.886H520.756C521.134 663.094 521.476 662.266 521.764 661.438ZM516.13 660.952C515.122 663.688 513.43 666.388 511.648 668.134C511.9 668.44 512.296 669.178 512.44 669.484C513.052 668.854 513.646 668.134 514.222 667.342V677.404H515.572V665.218C516.274 663.994 516.922 662.662 517.426 661.348Z"/>
+          </svg>
         </div>
-        <p class="disclaimer">非官方同人，仅供个人娱乐，与原作无关。<br />人物与设定归原作者及权利方所有，请勿转载或用于商业用途。</p>
+      </div>
+      <div id="splash-2" class="splash splash-game" hidden>
+        <div class="sp2-bg"></div>
+        <div class="sp2-rain"></div>
+        <div class="sp2-vignette"></div>
+        <div class="sp2-streak"></div>
+        <div class="sp2-glow"></div>
+        <img class="sp2-art" src="assets/chars/sx-default.jpg" alt="" draggable="false" />
+        <div class="sp2-titles">
+          <p class="sp2-eyebrow">一叶之秋 · 私下</p>
+          <h1 class="sp2-title">秋叶之外</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 标题 -->
+    <section id="screen-title" class="screen">
+      <div class="title-stage" aria-hidden="true">
+        <div class="title-bg"></div>
+        <div class="title-ambience"></div>
+        <div class="title-art-shift">
+          <div class="title-art-glow"></div>
+          <img class="title-art" src="assets/chars/sx-default.jpg" alt="" draggable="false" />
+        </div>
+        <div class="title-veil"></div>
+        <div class="title-motes"><i class="mote m0"></i><i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i><i class="mote m4"></i><i class="mote m5"></i><i class="mote m6"></i><i class="mote m7"></i><i class="mote m8"></i><i class="mote m9"></i><i class="mote m10"></i><i class="mote m11"></i></div>
+        <div class="title-leaves"><i class="title-leaf lf0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i><i class="title-leaf lf1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i><i class="title-leaf lf2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i><i class="title-leaf lf3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i><i class="title-leaf lf4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i><i class="title-leaf lf5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i><i class="title-leaf lf6" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c2.2 4.2 8 6 8 12-3.6 0-5.4 1.6-8 8-2.6-6.4-4.4-8-8-8 0-6 5.8-7.8 8-12z"/></svg></i></div>
+      </div>
+      <button type="button" id="title-hint" class="title-hint">点击开始</button>
+      <div class="title-card">
+        <div class="title-brand">
+          <div class="game-title-wrap">
+            <h1 class="game-title">秋叶之外</h1>
+            <b class="title-sweep"></b>
+          </div>
+          <p class="game-sub">一叶之秋 · 私下</p>
+        </div>
+        <div class="title-panel">
+          <div class="title-actions">
+            <button type="button" class="btn primary" id="btn-start">开始故事</button>
+            <button type="button" class="btn ghost" id="btn-continue" hidden>继续</button>
+            <button type="button" class="btn gold" id="btn-endless" disabled>余温<span class="lock" id="endless-lock">剧情通过第五章解锁</span></button>
+            <button type="button" class="btn ghost" id="btn-title-chat" hidden>和他聊聊</button>
+            <button type="button" class="btn ghost" data-open-settings>设置</button>
+          </div>
+          <div class="title-endings" id="title-endings">
+            <button type="button" class="end-badge" data-end="distant" aria-label="结局一 未解锁"><b>一</b><i>?</i></button>
+            <button type="button" class="end-badge" data-end="tentative" aria-label="结局二 未解锁"><b>二</b><i>?</i></button>
+            <button type="button" class="end-badge" data-end="warm" aria-label="结局三 未解锁"><b>三</b><i>?</i></button>
+            <button type="button" class="end-badge" data-end="best" aria-label="隐藏结局 未解锁"><b>隐</b><i>?</i></button>
+            <button type="button" class="end-badge" data-end="away" aria-label="结局五 未解锁"><b>五</b><i>?</i></button>
+            <button type="button" class="end-badge" data-end="partners" aria-label="结局六 未解锁"><b>六</b><i>?</i></button>
+          </div>
+          <button type="button" class="title-mem" id="btn-gallery">回忆</button>
+        </div>
+        <div class="title-foot">
+          <p class="disclaimer">非官方同人，仅供个人娱乐，与原作无关。<br />人物与设定归原作者及权利方所有，请勿转载或用于商业用途。</p>
+          <p class="maker-credit">Liuhaoyu 制作</p>
+        </div>
       </div>
     </section>
 
     <!-- 起名 -->
+
     <section id="screen-name" class="screen">
       <div class="name-card">
         <p class="panel-label">你的名字</p>
@@ -83,12 +164,12 @@
       </div>
     </section>
 
-    <!-- 无尽模式主界面 -->
+    <!-- 余温主界面（内部仍为 endless） -->
     <section id="screen-hub" class="screen">
       <div id="hub-bg" class="bg"></div>
       <div class="hub-top">
         <button type="button" class="icon-btn" id="hub-back" aria-label="返回标题">‹</button>
-        <div class="hub-title">无尽模式</div>
+        <div class="hub-title">余温</div>
         <button type="button" class="icon-btn" data-open-settings aria-label="设置">⚙</button>
       </div>
       <div class="hub-portrait-wrap" id="hub-portrait-wrap">
@@ -103,7 +184,7 @@
         </div>
         <button type="button" class="btn primary" id="btn-draw">遇见他　·　随机日常</button>
         <div class="row2">
-          <button type="button" class="btn gold small" id="btn-chat">分享日常</button>
+          <button type="button" class="btn gold small" id="btn-chat">和他聊聊</button>
           <button type="button" class="btn ghost small" id="btn-story-again">重玩主线</button>
         </div>
       </div>
@@ -118,7 +199,7 @@
         <span id="chat-status" class="chat-status" title="回复来源">离线</span>
         <button type="button" class="icon-btn" data-open-settings aria-label="设置">⚙</button>
       </div>
-      <div class="chat-portrait"><img id="chat-portrait" class="portrait" alt="" draggable="false" /></div>
+      <div class="chat-portrait"><img id="chat-portrait" class="portrait" alt="" draggable="false" /><img id="chat-portrait-b" class="portrait hidden" alt="" draggable="false" /></div>
       <div id="chat-log" class="chat-log"></div>
       <div id="chat-hint" class="chat-hint" hidden></div>
       <form id="chat-form" class="chat-form" autocomplete="off">
@@ -135,9 +216,9 @@
         <h2 id="ending-title"></h2>
         <p id="ending-body" class="ending-body"></p>
         <p class="ending-aff">最终好感 · <span id="ending-aff"></span></p>
-        <p id="ending-unlock" class="ending-unlock" hidden>已解锁「无尽模式」</p>
+        <p id="ending-unlock" class="ending-unlock" hidden>解锁了「余温」</p>
         <div class="title-actions">
-          <button type="button" class="btn gold" id="btn-end-endless">进入无尽模式</button>
+          <button type="button" class="btn gold" id="btn-end-endless">进入余温</button>
           <button type="button" class="btn primary" id="btn-replay">再来一次</button>
           <button type="button" class="btn ghost" id="btn-to-title">回标题</button>
         </div>
@@ -159,9 +240,21 @@
         <h2>设置</h2>
 
         <label class="switch-row"><span>声音</span><input type="checkbox" id="set-sound" /></label>
+        <label class="switch-row"><span>音乐</span><input type="checkbox" id="set-music" /></label>
+        <label class="field"><span>音乐音量</span>
+          <span class="vol-row"><input type="range" id="set-music-vol" min="0" max="100" step="1" value="70" /><span id="set-music-vol-n">70</span></span>
+        </label>
+        <p class="note" id="music-credits">音乐致谢：见设置下方曲目列表。</p>
+        <label class="field"><span>开屏动画</span>
+          <select id="set-splash">
+            <option value="all">全部播放</option>
+            <option value="logo">只播片头</option>
+            <option value="off">关闭</option>
+          </select>
+        </label>
 
         <h3>在线对话（可选）</h3>
-        <p class="note">「分享日常」默认完全离线。打开后会把你输入的话发送到下面填写的接口，由 AI 扮演孙翔回复；失败时自动回到离线回复。</p>
+        <p class="note">「和他聊聊」默认完全离线。打开后会把你输入的话发送到下面填写的接口，由 AI 扮演孙翔回复；失败时自动回到离线回复。</p>
         <label class="switch-row"><span>启用在线对话</span><input type="checkbox" id="set-llm-on" /></label>
         <label class="field"><span>接口地址</span><input id="set-base" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://api.deepseek.com" /></label>
         <label class="field"><span>模型名</span><input id="set-model" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="deepseek-chat" /></label>
@@ -177,6 +270,9 @@
           <button type="button" class="btn ghost small" id="set-clear-chat">清除聊天记录</button>
           <button type="button" class="btn ghost small danger" id="set-reset">重置全部存档</button>
         </div>
+        <p class="note" style="text-align:center"><a href="privacy.html">隐私协议</a></p>
+        <button type="button" class="btn ghost" id="set-check-update">检查更新</button>
+        <p class="note" id="set-version"></p>
         <button type="button" class="btn primary" id="set-close">完成</button>
       </div>
     </div>
@@ -188,8 +284,12 @@
   <script src="js/endless.js"></script>
   <script src="js/emotion.js"></script>
   <script src="js/lines.js"></script>
-  <script src="js/chat.js"></script>
+  <script src="js/dialogues.js"></script>
   <script src="js/llm.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/bgm.js"></script>
+  <script src="js/expressions.js"></script>
+  <script src="js/update.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0a0d" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="《秋叶之外》隐私协议。非官方同人，仅供个人娱乐。" />
+  <title>隐私协议 · 秋叶之外</title>
+  <style>
+    :root{
+      --bg:#0b0a0d; --ink:#f6efe7; --dim:#b9aeb4; --gold:#e3c27d; --gold2:#b8924a;
+      --pink2:#f4a6c0; --line:rgba(227,194,125,.4);
+      --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+      --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+      --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:#000;color:var(--ink);font-family:var(--sans);
+      -webkit-text-size-adjust:100%;}
+    body{
+      min-height:100%;
+      background:
+        radial-gradient(100% 42% at 50% 0,#2a1620,transparent 70%),
+        var(--bg);
+    }
+    .wrap{
+      width:100%;max-width:480px;margin:0 auto;
+      padding:calc(var(--sat) + 28px) 22px calc(var(--sab) + 40px);
+    }
+    header{text-align:center;margin-bottom:28px}
+    .eyebrow{
+      margin:0 0 10px;font-family:var(--serif);font-size:12px;
+      letter-spacing:.46em;text-indent:.46em;color:var(--pink2);
+    }
+    h1{
+      margin:0;font-family:var(--serif);font-weight:900;font-size:30px;
+      letter-spacing:.28em;text-indent:.28em;line-height:1.25;
+      background:linear-gradient(180deg,#fff8e6,#e3c27d 52%,#8f6428);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-fill-color:transparent;
+    }
+    .sub{
+      margin:14px 0 0;font-size:13px;line-height:1.7;color:var(--dim);
+    }
+    .meta{
+      margin:8px 0 0;font-size:12px;letter-spacing:.08em;color:var(--gold);
+    }
+    hr.rule{
+      border:0;height:1px;margin:26px 0 8px;
+      background:linear-gradient(90deg,transparent,var(--line),transparent);
+    }
+    h2{
+      margin:28px 0 10px;font-family:var(--serif);font-weight:700;
+      font-size:17px;letter-spacing:.22em;color:var(--gold);
+    }
+    p,li{font-size:15px;line-height:1.85;color:var(--ink)}
+    p{margin:0 0 12px}
+    ul{margin:0 0 12px;padding-left:1.2em}
+    li{margin:0 0 6px}
+    li::marker{color:var(--gold2)}
+    strong{font-weight:650;color:#fff6e8}
+    a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+    a:hover{color:#fff1c4}
+    .box{
+      margin:14px 0 16px;padding:14px 14px 6px;
+      border:1px solid var(--line);border-radius:14px;
+      background:rgba(20,16,22,.55);
+    }
+    .box p,.box li{font-size:14px}
+    .foot{
+      margin-top:8px;text-align:center;font-size:12px;line-height:1.8;color:var(--dim);
+    }
+    .back{
+      display:inline-block;margin-top:22px;padding:12px 22px;
+      border:1px solid var(--line);border-radius:14px;
+      background:rgba(20,16,22,.7);color:var(--ink);text-decoration:none;
+      font:600 14px/1 var(--sans);letter-spacing:.18em;
+    }
+    .back:hover{color:#fff8e6;border-color:rgba(227,194,125,.7)}
+  </style>
+</head>
+<body>
+  <article class="wrap">
+    <header>
+      <p class="eyebrow">秋叶之外</p>
+      <h1>隐私协议</h1>
+      <p class="sub">本协议说明这款同人游戏会（以及不会）怎样处理你的信息。写的都是程序里真实存在的行为。</p>
+      <p class="meta">生效日期：2026年12月7日</p>
+    </header>
+
+    <h2>一、适用范围</h2>
+    <p>本协议适用于《秋叶之外》（非官方同人、仅供个人娱乐）：</p>
+    <ul>
+      <li>网页版，包括本地打开的文件，以及托管于 GitHub Pages 的页面；</li>
+      <li>Android 安装包（应用包名 <strong>com.qiqimao.sxdiary</strong>；设备上显示的名称可能是「秋叶之外」），以及可安装该 APK 的鸿蒙系统。</li>
+    </ul>
+    <p>制作署名：Liuhaoyu。本游戏没有自己的账号系统，也没有由制作方运营的后台服务器。</p>
+
+    <h2>二、收集与存储的信息</h2>
+    <p>游戏<strong>不会</strong>向制作方上传你的存档、聊天、名字或密钥。默认情况下，对话和剧情都在你的设备上离线进行（情绪识别也在本地完成）。数据只写在这台设备的浏览器（或 Android 内嵌网页）的 <strong>localStorage</strong> 里，使用下面这些键名：</p>
+
+    <div class="box">
+      <p><strong>1. 游戏存档</strong>（键名 <strong>sx_otome_save_v1</strong>）可能包括：</p>
+      <ul>
+        <li>你起的称呼（最多 8 个字，留空则为「你」）；</li>
+        <li>当前进度（所在幕、好感度）、已解锁的结局、历史最高好感；</li>
+        <li>「余温」的解锁状态、好感、近期事件与游玩次数；</li>
+        <li>「和他聊聊」的聊天记录（滚动保留最近约 60 条）、选择式对话的选项记录（已读节点、已知话题等，只存本机），以及当日互动次数等少量计数；</li>
+        <li>设置项：音效、音乐开关与音量、开屏动画偏好。</li>
+      </ul>
+      <p><strong>2. 在线对话设置</strong>（键名 <strong>sx_llm_cfg_v1</strong>，与存档分开存放）可能包括：是否启用、接口地址、模型名，以及你自己填写的 <strong>API Key</strong>。重置存档<strong>不会</strong>清除这项设置。</p>
+      <p><strong>3. 检查更新记录</strong>（键名 <strong>sx_update_last_check_v1</strong>）：最近一次<strong>成功</strong>检查更新的日期，用来避免同一天重复向版本说明文件发起请求。其中不含存档、聊天或其他个人信息。</p>
+    </div>
+
+    <p>本游戏不使用 Cookie，不嵌入统计、广告或追踪脚本，不加载外部字体或内容分发网络。音乐、立绘、片头音效和样式都打包在游戏文件里，字体使用设备自带字体。片头 Logo 音效只播放本地文件，不会因此发起新的网络请求。</p>
+    <p>请注意：localStorage <strong>不是加密保险柜</strong>。能使用这台设备或这个浏览器配置的人，都有可能看到存档、聊天记录和 API Key。请不要把已登录的设备或含有密钥的页面分享给他人。</p>
+
+    <h2>三、第三方服务</h2>
+    <p><strong>可选的在线对话。</strong>「和他聊聊」默认完全离线，由本地台词回复。只有当你在设置里打开「启用在线对话」，并且填写了自己的 API Key 之后，游戏才会联网。此时会把人设提示词（其中含有你的称呼、当前好感档位，以及本地识别到的情绪提示）和最近约 20 条聊天，发送到你填写的接口（OpenAI 兼容的 <strong>/chat/completions</strong>）。密钥以请求头的形式交给该接口。失败时会自动改回离线回复。</p>
+    <p>接口地址由你自行填写（设置里的默认示例是 DeepSeek，你也可以改成其他兼容服务）。这些文字一旦发出，就按<strong>该服务商自己的隐私政策</strong>处理；本游戏不会代为保存或中转。制作方不提供、也不保管你的密钥。</p>
+    <p><strong>检查更新。</strong>游戏会向 GitHub Pages 上的本项目地址请求一份公开的版本说明文件（<strong>version.json</strong>），用来判断是否有新版本。安装包始终向该托管站点请求这份版本说明文件；网页版则请求与游戏同一站点下的该文件。这次请求<strong>不会附带</strong>存档、聊天、称呼、密钥或任何游戏数据。启动时默认每天最多自动检查一次（成功后在本机记下当天日期）；你也可以在设置里手动检查。离线或请求失败时，自动检查会安静跳过。GitHub 作为托管方，可能记录访问者的 IP 地址和浏览器信息，具体以 GitHub 的隐私声明为准。安装包里若点「下载更新」，会在系统浏览器中打开 GitHub Releases 上的安装包地址（同样由 GitHub 托管，请求里也不含游戏数据）。</p>
+    <p><strong>GitHub Pages。</strong>若你通过 GitHub Pages 在线游玩，页面本身的访问请求也会经过 GitHub 的服务器。即使使用安装包、且未开启在线对话，只要进行了上述检查更新（自动或手动），也会向 GitHub Pages 发出这次请求。在本地打开游戏文件、并且没有检查更新时，不必经过 GitHub。</p>
+    <p>设置里的音乐致谢含有指向许可说明和曲目来源的链接，只有你点开时才会访问那些网站。网页版为了离线使用，可能通过 Service Worker 把本站的游戏文件缓存在你的设备上；对外部接口的请求不会被缓存。版本说明文件不会被 Service Worker 缓存。</p>
+
+    <h2>四、权限说明（安装包）</h2>
+    <p>Android 安装包只申请了 <strong>网络（INTERNET）</strong> 权限，用于检查更新，以及上述可选的在线对话。不申请相机、麦克风、位置、通讯录、电话、存储，也不申请「安装未知应用」等权限。</p>
+    <p>游戏内容从安装包内的本地资源加载，不启用 Service Worker。安装包关闭了系统备份（<strong>allowBackup=false</strong>），也禁止明文 HTTP 流量。设置中的外部链接，以及检查更新提示里的「下载更新」，会在系统浏览器中打开。</p>
+    <p>不开启在线对话时，安装包仍可在离线环境下游玩；检查更新在离线时会安静失败，不影响游戏。</p>
+
+    <h2>五、数据删除</h2>
+    <p>你可以随时自行清除本机数据：</p>
+    <ul>
+      <li>在游戏「设置」里：<strong>清除聊天记录</strong>只删对话；<strong>清除</strong>只删已保存的 API Key；<strong>重置全部存档</strong>会删除存档（好感、结局、余温、聊天记录等），但<strong>不会</strong>改动在线对话的接口设置，也不会清除检查更新的日期记录。</li>
+      <li>网页版：在浏览器中清除本站的网站数据 / Cookie 与网站数据（会一并去掉 localStorage 和离线缓存）。</li>
+      <li>安装包：卸载应用即可删除其本地数据。若只想清数据、保留应用，也可在系统设置里清除该应用的存储。</li>
+    </ul>
+    <p>已经发送给第三方接口的内容，无法通过本游戏撤回，需要按该服务商的规则处理。</p>
+
+    <h2>六、未成年人</h2>
+    <p>本游戏是私人向的同人作品，不以向未成年人收集信息为目的。如果你尚未成年，请在监护人同意后再使用，尤其不要在「和他聊聊」或在线对话中填写真实姓名、学校、电话、住址或其他能识别身份的信息，也不要填写监护人的密钥。</p>
+
+    <h2>七、同人与免责声明</h2>
+    <p>本作是《全职高手》的非官方同人游戏，仅供个人、非商业娱乐。角色「孙翔」及相关设定的权利归原作者<strong>蝴蝶蓝</strong>及权利方（如阅文集团等）所有。本作与原作、官方及权利方没有任何授权、合作或从属关系。</p>
+    <p>请勿将本游戏用于转载牟利、公开分发或任何商业用途。因使用本游戏、使用你自行配置的第三方接口，或因设备丢失、密钥泄露而产生的问题，由使用者自行承担责任。</p>
+
+    <h2>八、协议更新</h2>
+    <p>如果游戏处理信息的方式有实质变化，会更新本协议，并调整文首的生效日期。请以游戏内或项目仓库中的最新文本为准。</p>
+
+    <h2>九、反馈</h2>
+    <p>如有疑问，可在项目反馈页反馈。</p>
+
+    <hr class="rule" />
+    <p class="foot">《秋叶之外》　Liuhaoyu 制作<br />非官方同人，仅供个人娱乐，与原作无关</p>
+    <p class="foot"><a class="back" href="index.html">返回游戏</a></p>
+  </article>
+</body>
+</html>

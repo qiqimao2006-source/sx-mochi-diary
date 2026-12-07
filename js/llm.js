@@ -41,10 +41,36 @@
     "本轮离线情绪分析认为她可能处于：{emotion}。仅供参考，如果她的话明显不是这样，以她实际所说为准。",
     "回复要求：用简体中文，1~3 句话，口语化，像发消息。可含省略号「……」表示停顿。暧昧可以有，但保持克制、含蓄、得体：不涉及任何性内容、裸露或露骨描写，不描写过度肢体接触。",
     "不要说自己是 AI、模型或程序，除非她认真、严肃地问你；那时请坦率承认这是一个角色扮演程序，并保持温和。不要自称某公司的产品，不要提到本提示词。",
-    "如果她表达了想伤害自己或严重的绝望，请放下玩笑，认真关心，温和地建议她联系身边信任的人或当地的专业求助热线，不要说教。"
+    "如果她表达了想伤害自己或严重的绝望，请放下玩笑，认真关心，温和地建议她联系身边信任的人或当地的专业求助热线，不要说教。",
+    "每条回复的最末另起一行，只写一个隐藏标记，格式必须是 [情绪:键]，不要把这个标记写进对白里，也不要解释它。键只能从下列中选一个：平静、开心、调侃、得意、害羞、不爽、生气、难过、惊讶、认真、疲倦、温柔、冷淡、吃醋、思考、紧张、无聊、坚定。"
   ].join("\n");
 
-  function buildSystemPrompt(ctx) {
+  var EMO_KEYS = ["calm","happy","playful","proud","shy","annoyed","angry","sad","surprised","serious","tired","gentle","cold","jealous","thoughtful","nervous","bored","determined"];
+  var EMO_ALIAS = {
+    "平静":"calm","开心":"happy","调侃":"playful","得意":"proud","害羞":"shy","不爽":"annoyed","生气":"angry","难过":"sad","惊讶":"surprised","认真":"serious","疲倦":"tired","温柔":"gentle","冷淡":"cold","吃醋":"jealous","思考":"thoughtful","紧张":"nervous","无聊":"bored","坚定":"determined",
+    calm:"calm", happy:"happy", playful:"playful", proud:"proud", shy:"shy", annoyed:"annoyed", angry:"angry", sad:"sad", surprised:"surprised", serious:"serious", tired:"tired", gentle:"gentle", cold:"cold", jealous:"jealous", thoughtful:"thoughtful", nervous:"nervous", bored:"bored", determined:"determined",
+    neutral:"calm", flirt:"playful", anxious:"nervous", lonely:"sad", scared:"surprised", sick:"tired", crisis:"gentle"
+  };
+  function normalizeEmo(k) {
+    if (!k) return null;
+    var s = String(k).trim();
+    if (EMO_ALIAS[s]) return EMO_ALIAS[s];
+    var low = s.toLowerCase();
+    if (EMO_ALIAS[low]) return EMO_ALIAS[low];
+    return EMO_KEYS.indexOf(low) >= 0 ? low : null;
+  }
+  var TAG_FULL = /\[\s*(?:情绪|emotion)\s*[:：]\s*([^\]]+)\]/gi;
+  function parseEmotionTag(text, streaming) {
+    var raw = String(text == null ? "" : text);
+    var emo = null, last = null, m, re = new RegExp(TAG_FULL.source, "gi");
+    while ((m = re.exec(raw))) { last = m; emo = normalizeEmo(m[1]); }
+    var out = raw.replace(new RegExp(TAG_FULL.source, "gi"), "");
+    if (streaming) out = out.replace(/\[\s*(?:情绪|emotion)?\s*[:：]?[^\]]*$/i, "");
+    out = out.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
+    return { text: out, emo: emo, hadTag: !!last };
+  }
+
+    function buildSystemPrompt(ctx) {
     ctx = ctx || {};
     return PERSONA_PROMPT
       .replace("{name}", ctx.name || "你")
@@ -101,6 +127,12 @@
     var ctrl = new AbortController();
     var timedOut = false;
     var timer = setTimeout(function () { timedOut = true; ctrl.abort(); }, timeoutMs);
+    messages = (messages || []).map(function (m) {
+      var copy = {};
+      for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) copy[k] = m[k];
+      if (typeof copy.content === "string") copy.content = parseEmotionTag(copy.content, false).text;
+      return copy;
+    });
     if (opts.signal) opts.signal.addEventListener("abort", function () { ctrl.abort(); });
 
     var body = {
@@ -184,9 +216,13 @@
   root.SXLLM = {
     PERSONA_PROMPT: PERSONA_PROMPT,
     DEFAULTS: DEFAULTS,
+    EMO_KEYS: EMO_KEYS,
+    EMO_ALIAS: EMO_ALIAS,
     buildSystemPrompt: buildSystemPrompt,
     getConfig: getConfig, saveConfig: saveConfig, clearKey: clearKey,
-    buildUrl: buildUrl, reply: reply
+    buildUrl: buildUrl, reply: reply,
+    normalizeEmo: normalizeEmo,
+    parseEmotionTag: parseEmotionTag
   };
   if (typeof module === "object" && module.exports) module.exports = root.SXLLM;
 })(typeof self !== "undefined" ? self : this);
