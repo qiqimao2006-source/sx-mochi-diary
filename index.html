@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="他是孙翔" />
+  <meta name="theme-color" content="#0b0a0d" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="非官方同人，仅供个人娱乐，与原作无关" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <title>他是孙翔</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 标题 -->
+    <section id="screen-title" class="screen active">
+      <div class="title-bg"></div>
+      <div class="title-veil"></div>
+      <div class="title-card">
+        <p class="eyebrow">非官方同人 · 个人娱乐</p>
+        <h1 class="game-title">他是孙翔</h1>
+        <p class="game-sub">一叶之秋 · 私下</p>
+        <div class="title-actions">
+          <button type="button" class="btn primary" id="btn-start">开始</button>
+          <button type="button" class="btn ghost" id="btn-continue" hidden>继续上次</button>
+          <button type="button" class="btn gold" id="btn-endless" disabled>无尽模式<span class="lock" id="endless-lock">　通关任一结局后解锁</span></button>
+          <div class="row2">
+            <button type="button" class="btn ghost small" id="btn-gallery">回忆</button>
+            <button type="button" class="btn ghost small" data-open-settings>设置</button>
+          </div>
+        </div>
+        <p class="disclaimer">非官方同人，仅供个人娱乐，与原作无关。<br />人物与设定归原作者及权利方所有，请勿转载或用于商业用途。</p>
+      </div>
+    </section>
+
+    <!-- 起名 -->
+    <section id="screen-name" class="screen">
+      <div class="name-card">
+        <p class="panel-label">你的名字</p>
+        <input id="player-name" type="text" maxlength="8" placeholder="你" autocomplete="off" autocorrect="off" enterkeyhint="done" />
+        <p class="hint">留空则称呼为「你」</p>
+        <button type="button" class="btn primary" id="btn-name-ok">进入故事</button>
+        <button type="button" class="btn ghost small" id="btn-name-back">返回</button>
+      </div>
+    </section>
+
+    <!-- 游戏（主线 / 无尽事件 / 结局共用） -->
+    <section id="screen-game" class="screen">
+      <div id="bg" class="bg"></div>
+      <div id="rain" class="rain" hidden></div>
+      <div id="dawn" class="dawn" hidden></div>
+      <div id="portrait-wrap" class="portrait-wrap">
+        <img id="portrait-a" class="portrait" alt="" draggable="false" />
+        <img id="portrait-b" class="portrait hidden" alt="" draggable="false" />
+      </div>
+      <div id="close-glow" class="close-glow"></div>
+      <div class="hud">
+        <button type="button" id="btn-menu" class="icon-btn" aria-label="返回">‹</button>
+        <div class="aff">
+          <span class="heart">♥</span>
+          <div class="track"><div id="aff-fill" class="fill"></div></div>
+          <span id="aff-tier" class="tier-name">冷淡</span>
+          <span id="aff-num" class="num">0</span>
+        </div>
+      </div>
+      <div id="fx-layer" class="fx-layer"></div>
+      <div id="scene-card" class="scene-card" hidden>
+        <p id="sc-title" class="sc-title"></p>
+        <p id="sc-sub" class="sc-sub"></p>
+      </div>
+      <div id="choices" class="choices" hidden></div>
+      <div id="dialogue" class="dialogue">
+        <div id="nameplate" class="nameplate">孙翔</div>
+        <p id="line-text" class="line-text"></p>
+        <span id="tap-hint" class="tap-hint">▼</span>
+      </div>
+    </section>
+
+    <!-- 无尽模式主界面 -->
+    <section id="screen-hub" class="screen">
+      <div id="hub-bg" class="bg"></div>
+      <div class="hub-top">
+        <button type="button" class="icon-btn" id="hub-back" aria-label="返回标题">‹</button>
+        <div class="hub-title">无尽模式</div>
+        <button type="button" class="icon-btn" data-open-settings aria-label="设置">⚙</button>
+      </div>
+      <div class="hub-portrait-wrap" id="hub-portrait-wrap">
+        <img id="hub-portrait" class="portrait" alt="" draggable="false" />
+      </div>
+      <div id="hub-bubble" class="hub-bubble" hidden></div>
+      <div class="hub-panel">
+        <div class="tier-card">
+          <div class="tier-row"><span class="tier-label">当前关系</span><span id="hub-tier" class="tier-big">冷淡</span></div>
+          <div class="tier-track"><div id="hub-fill" class="fill"></div></div>
+          <div class="tier-row small"><span id="hub-desc" class="tier-desc"></span><span id="hub-num" class="num">0</span></div>
+        </div>
+        <button type="button" class="btn primary" id="btn-draw">遇见他　·　随机日常</button>
+        <div class="row2">
+          <button type="button" class="btn gold small" id="btn-chat">分享日常</button>
+          <button type="button" class="btn ghost small" id="btn-story-again">重玩主线</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分享日常 -->
+    <section id="screen-chat" class="screen">
+      <div id="chat-bg" class="bg"></div>
+      <div class="chat-top">
+        <button type="button" class="icon-btn" id="chat-back" aria-label="返回">‹</button>
+        <div class="chat-name">孙翔<span id="chat-tier" class="chat-tier"></span></div>
+        <span id="chat-status" class="chat-status" title="回复来源">离线</span>
+        <button type="button" class="icon-btn" data-open-settings aria-label="设置">⚙</button>
+      </div>
+      <div class="chat-portrait"><img id="chat-portrait" class="portrait" alt="" draggable="false" /></div>
+      <div id="chat-log" class="chat-log"></div>
+      <div id="chat-hint" class="chat-hint" hidden></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="120" placeholder="跟他说说今天的事……" autocomplete="off" autocorrect="off" enterkeyhint="send" />
+        <button type="submit" id="chat-send" class="send-btn">发送</button>
+      </form>
+    </section>
+
+    <!-- 结局 -->
+    <section id="screen-ending" class="screen">
+      <div class="ending-bg"></div>
+      <div class="ending-card">
+        <p class="ending-tag" id="ending-tag"></p>
+        <h2 id="ending-title"></h2>
+        <p id="ending-body" class="ending-body"></p>
+        <p class="ending-aff">最终好感 · <span id="ending-aff"></span></p>
+        <p id="ending-unlock" class="ending-unlock" hidden>已解锁「无尽模式」</p>
+        <div class="title-actions">
+          <button type="button" class="btn gold" id="btn-end-endless">进入无尽模式</button>
+          <button type="button" class="btn primary" id="btn-replay">再来一次</button>
+          <button type="button" class="btn ghost" id="btn-to-title">回标题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 回忆 -->
+    <section id="screen-gallery" class="screen">
+      <div class="panel">
+        <h2>回忆</h2>
+        <ul id="ending-list" class="ending-list"></ul>
+        <button type="button" class="btn ghost" id="btn-gallery-back">返回</button>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <div id="settings" class="modal" hidden>
+      <div class="modal-card">
+        <h2>设置</h2>
+
+        <label class="switch-row"><span>声音</span><input type="checkbox" id="set-sound" /></label>
+
+        <h3>在线对话（可选）</h3>
+        <p class="note">「分享日常」默认完全离线。打开后会把你输入的话发送到下面填写的接口，由 AI 扮演孙翔回复；失败时自动回到离线回复。</p>
+        <label class="switch-row"><span>启用在线对话</span><input type="checkbox" id="set-llm-on" /></label>
+        <label class="field"><span>接口地址</span><input id="set-base" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://api.deepseek.com" /></label>
+        <label class="field"><span>模型名</span><input id="set-model" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="deepseek-chat" /></label>
+        <label class="field"><span>API Key</span>
+          <span class="key-row">
+            <input id="set-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-…（仅保存在本机）" />
+            <button type="button" class="btn ghost small" id="set-key-clear">清除</button>
+          </span>
+        </label>
+        <p class="note warn">Key 只保存在这台设备的浏览器里，不会写进任何文件。请不要把这个页面（或这台设备）分享给别人。</p>
+
+        <div class="row2">
+          <button type="button" class="btn ghost small" id="set-clear-chat">清除聊天记录</button>
+          <button type="button" class="btn ghost small danger" id="set-reset">重置全部存档</button>
+        </div>
+        <button type="button" class="btn primary" id="set-close">完成</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="js/story.js"></script>
+  <script src="js/endless.js"></script>
+  <script src="js/emotion.js"></script>
+  <script src="js/lines.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/llm.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
